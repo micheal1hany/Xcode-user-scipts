@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDECodeSnippetCompletionPrefix</key>
+	<string>vmrepomethod</string>
+	<key>IDECodeSnippetCompletionScopes</key>
+	<array>
+		<string>ClassImplementation</string>
+	</array>
+	<key>IDECodeSnippetContents</key>
+	<string>// MARK: &lt;#methodName#&gt;
+    func &lt;#methodName#&gt;() async {
+        
+        await MainActor.run {
+            state = .loading
+        }
+        
+        do{
+            if let data = try await repo.&lt;#method#&gt;() {
+                await MainActor.run {
+                    
+                    state = .success
+                
+                }
+                
+            }
+        }catch let error as APIError {
+            await MainActor.run {
+                Log.e(error)
+                if error.error == .noInternetConnection {
+                    self.state = .noInternet
+                    showBottomSheet(type: .noInternet)
+                }else{
+                    self.state = .failed(error)
+                    showBottomSheet(type: .error(message: String(localized: LocalizedStringResource(stringLiteral: error.message))))
+                }
+            }
+        }catch{
+            await MainActor.run {
+                Log.e(error)
+                self.state = .failed(error)
+                showBottomSheet(type: .error(message: String(localized: LocalizedStringResource(stringLiteral: APIError.somethingWentWrongLocalizedMsg))))
+            }
+        }
+        
+    }</string>
+	<key>IDECodeSnippetIdentifier</key>
+	<string>5414133E-5DD4-4A6A-B97E-BFD782408775</string>
+	<key>IDECodeSnippetLanguage</key>
+	<string>Xcode.SourceCodeLanguage.Swift</string>
+	<key>IDECodeSnippetSummary</key>
+	<string></string>
+	<key>IDECodeSnippetTitle</key>
+	<string>View Model Repo Methid Call</string>
+	<key>IDECodeSnippetUserSnippet</key>
+	<true/>
+	<key>IDECodeSnippetVersion</key>
+	<integer>2</integer>
+</dict>
+</plist>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>IDECodeSnippetCompletionPrefix</key>
+	<string>legacyapi</string>
+	<key>IDECodeSnippetCompletionScopes</key>
+	<array>
+		<string>ClassImplementation</string>
+	</array>
+	<key>IDECodeSnippetContents</key>
+	<string>// MARK: &lt;#methodName#&gt;
+func &lt;#methodName#&gt;() async {
+        
+        await MainActor.run {
+            state = .loading
+        }
+        
+    if let data = await repo.&lt;#methodName#&gt;(){
+            await MainActor.run {
+                if data.error == nil{
+                    
+                    state = .success
+                    
+                }else{
+                    if data.noConnection == true{
+                        self.state = .noInternetConnection
+                    }else{
+                        self.state = .failed(data.error ?? "")
+                        showBottomSheet(type: .error(message: "oops something went wrong!"))
+                    }
+                }
+            }
+        }
+        
+    }</string>
+	<key>IDECodeSnippetIdentifier</key>
+	<string>DCD49366-8837-4D34-9AC9-577EBCAFB96E</string>
+	<key>IDECodeSnippetLanguage</key>
+	<string>Xcode.SourceCodeLanguage.Swift</string>
+	<key>IDECodeSnippetPlatformFamily</key>
+	<string>iphoneos</string>
+	<key>IDECodeSnippetSummary</key>
+	<string>legacy viewmodel api</string>
+	<key>IDECodeSnippetTitle</key>
+	<string>legacy viewmodel api</string>
+	<key>IDECodeSnippetUserSnippet</key>
+	<true/>
+	<key>IDECodeSnippetVersion</key>
+	<integer>2</integer>
+</dict>
+</plist>

@@ -1,0 +1,23 @@
+#!/bin/sh
+
+currentPath="$(dirname $0)"
+cd "$currentPath"
+currentPath="$(pwd)"
+
+RED='\033[41m'
+GREEN='\033[1;92m' 
+GREEN_BG='\033[42m'
+CYAN='\033[0;96m'
+NC='\033[0m' # No Color
+
+destination_path=~/Library/Developer/Xcode
+
+echo "Getting our templates ready ..."
+mkdir -p "$destination_path/Templates"
+rsync -a "$currentPath/Templates/" "$destination_path/Templates/"
+if [ $? -ne 0 ]; then
+	echo "Error moving templates to $destination_path."
+	exit 1
+fi
+
+echo "${GREEN_BG}Done moving templates${NC}"

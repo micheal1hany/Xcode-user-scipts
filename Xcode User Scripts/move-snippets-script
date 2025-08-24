@@ -1,0 +1,29 @@
+#!/bin/sh
+
+currentPath="$(dirname "$0")"
+cd "$currentPath"
+currentPath="$(pwd)"
+
+RED='\033[41m'
+GREEN='\033[1;92m' 
+GREEN_BG='\033[42m'
+CYAN='\033[0;96m'
+NC='\033[0m' # No Color
+
+destination_path=~/Library/Developer/Xcode/UserData/CodeSnippets
+
+echo "Getting CodeSnippets ready ..."
+
+# Ensure destination exists (creates UserData + CodeSnippets if missing)
+mkdir -p "$destination_path"
+
+# Sync snippets from local CodeSnippets folder to destination
+rsync -a "$currentPath/CodeSnippets/" "$destination_path/"
+if [ $? -ne 0 ]; then
+    echo "${RED}Error moving CodeSnippets to $destination_path${NC}"
+    exit 1
+fi
+
+# Count how many snippets were installed (optional)
+count=$(ls -1 "$destination_path" | wc -l)
+echo "${GREEN_BG}Done moving $count CodeSnippets to $destination_path${NC}"
